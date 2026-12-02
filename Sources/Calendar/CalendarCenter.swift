@@ -91,9 +91,9 @@ final class CalendarCenter: ObservableObject {
         if authorized, let data = schedulePayload() { scheduleSink?(data) }
     }
 
-    /// The next 8 days as JSON for the home dashboard: title, start/end, all-day flag, place and calendar name.
+    /// The next 60 days as JSON for the home dashboard: title, start/end, all-day flag, place and calendar name.
     /// All-day events use plain dates (yyyy-MM-dd); timed events use ISO 8601.
-    private func schedulePayload(days: Int = 8) -> Data? {
+    private func schedulePayload(days: Int = 60) -> Data? {
         let cal = Calendar.current
         let start = cal.startOfDay(for: Date())
         guard let end = cal.date(byAdding: .day, value: days, to: start) else { return nil }
@@ -101,7 +101,7 @@ final class CalendarCenter: ObservableObject {
         let day = DateFormatter()
         day.calendar = cal
         day.dateFormat = "yyyy-MM-dd"
-        let list: [[String: Any]] = events(from: start, to: end, includeAllDay: true).prefix(300).map { e in
+        let list: [[String: Any]] = events(from: start, to: end, includeAllDay: true).prefix(1200).map { e in
             let name = (e.title ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
             return [
                 "title": String((name.isEmpty ? "Busy" : name).prefix(120)),
