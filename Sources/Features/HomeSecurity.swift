@@ -121,6 +121,17 @@ final class HomeSecurity: ObservableObject {
         return reply
     }
 
+    private var lastSchedule: Data?
+
+    /// Sends the next week's calendar (from every calendar on this phone) to the dashboard so Alexa can read it.
+    /// Quiet on failure (no Tailscale, dashboard off): it is sent again at the next sync.
+    func pushSchedule(_ body: Data) async {
+        guard body != lastSchedule, var req = try? request("api/bot/calendar") else { return }
+        req.httpMethod = "POST"
+        req.httpBody = body
+        if (try? await send(req)) != nil { lastSchedule = body }
+    }
+
     /// For Settings: checks the address and key, and learns the device names.
     func test() async -> String {
         do {

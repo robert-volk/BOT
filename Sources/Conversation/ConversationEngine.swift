@@ -78,6 +78,10 @@ final class ConversationEngine: ObservableObject {
         calendar.factsProvider = { [weak facts] name in
             facts?.facts.filter { $0.text.localizedCaseInsensitiveContains(name) }.map { $0.text } ?? []
         }
+        calendar.scheduleSink = { [weak self] data in
+            guard let self, self.home.isConfigured else { return }
+            Task { await self.home.pushSchedule(data) }
+        }
         refreshBrain()
     }
 

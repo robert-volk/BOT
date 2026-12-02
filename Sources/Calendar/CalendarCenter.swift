@@ -16,6 +16,9 @@ final class CalendarCenter: ObservableObject {
     @Published private(set) var autoNotesStatus = ""
     /// Set by the engine: facts BOT remembers that mention a person's first name.
     var factsProvider: ((String) -> [String])?
+    /// Set by the engine: receives the next week's schedule (JSON) after every sync, so the home dashboard can answer
+    /// "what's on my calendar" for Alexa from every calendar on this phone, work calendars included.
+    var scheduleSink: ((Data) -> Void)?
 
     private let store = EKEventStore()
     private let reminders: ReminderCenter
@@ -85,6 +88,31 @@ final class CalendarCenter: ObservableObject {
             queuedPrefs = nil
         }
         syncing = false
+        if authorized, let data = schedulePayload() { scheduleSink?(data) }
+    }
+
+    /// The next 8 days as JSON for the home dashboard: title, start/end, all-day flag, place and calendar name.
+    /// All-day events use plain dates (yyyy-MM-dd); timed events use ISO 8601.
+    private func schedulePayload(days: Int = 8) -> Data? {
+        let cal = Calendar.current
+        let start = cal.startOfDay(for: Date())
+        guard let end = cal.date(byAdding: .day, value: days, to: start) else { return nil }
+        let iso = ISO8601DateFormatter()
+        let day = DateFormatter()
+        day.calendar = cal
+        day.dateFormat = "yyyy-MM-dd"
+        let list: [[String: Any]] = events(from: start, to: end, includeAllDay: true).prefix(300).map { e in
+            let name = (e.title ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
+            return [
+                "title": String((name.isEmpty ? "Busy" : name).prefix(120)),
+                "start": e.isAllDay ? day.string(from: e.startDate) : iso.string(from: e.startDate),
+                "end": e.isAllDay ? day.string(from: e.endDate) : iso.string(from: e.endDate),
+                "all_day": e.isAllDay,
+                "location": String((e.location ?? "").prefix(120)),
+                "calendar": e.calendar?.title ?? "",
+            ]
+        }
+        return try? JSONSerialization.data(withJSONObject: ["events": list])
     }
 
     private func runSync(_ prefs: Preferences) async {
