@@ -48,5 +48,10 @@ struct BOTApp: App {
                 .environmentObject(stocks)
                 .preferredColorScheme(settings.prefs.appearance.scheme)
         }
+        .backgroundTask(.appRefresh(BackgroundRefresh.identifier)) {
+            BackgroundRefresh.schedule()
+            let prefs = await settings.prefs
+            await calendar.sync(with: prefs)
+        }
     }
 }

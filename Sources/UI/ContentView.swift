@@ -114,6 +114,7 @@ struct ContentView: View {
         }
         .onChange(of: scenePhase) { _, new in
             if new != .active { engine.end() }
+            if new == .background { BackgroundRefresh.schedule() }
             if new == .active { if !consumeSiriLaunch() { engine.listenOnOpen() }; resyncCalendar(); documents.rescanAll(); Task { await stocks.refresh() } }
             applyScreenLock()
         }

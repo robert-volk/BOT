@@ -18,7 +18,7 @@ final class CalendarCenter: ObservableObject {
     var factsProvider: ((String) -> [String])?
     /// Set by the engine: receives the next week's schedule (JSON) after every sync, so the home dashboard can answer
     /// "what's on my calendar" for Alexa from every calendar on this phone, work calendars included.
-    var scheduleSink: ((Data) -> Void)?
+    var scheduleSink: (@MainActor (Data) async -> Void)?
 
     private let store = EKEventStore()
     private let reminders: ReminderCenter
@@ -88,7 +88,7 @@ final class CalendarCenter: ObservableObject {
             queuedPrefs = nil
         }
         syncing = false
-        if authorized, let data = schedulePayload() { scheduleSink?(data) }
+        if authorized, let data = schedulePayload() { await scheduleSink?(data) }
     }
 
     /// The next 60 days as JSON for the home dashboard: title, start/end, all-day flag, place and calendar name.

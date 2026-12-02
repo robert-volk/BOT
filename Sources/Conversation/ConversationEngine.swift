@@ -80,7 +80,7 @@ final class ConversationEngine: ObservableObject {
         }
         calendar.scheduleSink = { [weak self] data in
             guard let self, self.home.isConfigured else { return }
-            Task { await self.home.pushSchedule(data) }
+            await self.home.pushSchedule(data)
         }
         refreshBrain()
     }
