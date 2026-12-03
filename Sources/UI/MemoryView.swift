@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Everything BOT has learned about you. Edit, pin, delete, or add facts yourself.
+/// Everything Freddy has learned about you. Edit, pin, delete, or add facts yourself.
 struct MemoryView: View {
     @EnvironmentObject var facts: FactStore
     @Environment(\.dismiss) private var dismiss
@@ -18,7 +18,7 @@ struct MemoryView: View {
                     VStack(spacing: 10) {
                         Image(systemName: "brain.head.profile").font(.system(size: 40)).foregroundStyle(.secondary)
                         Text("Nothing yet").font(.headline)
-                        Text("Just talk to BOT. It picks up things like your name, family, work and what you like, and remembers them here.")
+                        Text("Just talk to Freddy. It picks up things like your name, family, work and what you like, and remembers them here.")
                             .font(.subheadline).foregroundStyle(.secondary).multilineTextAlignment(.center)
                     }
                     .frame(maxWidth: .infinity).padding(.vertical, 24)
@@ -57,7 +57,7 @@ struct MemoryView: View {
                 }
             }
         }
-        .navigationTitle("What BOT knows")
+        .navigationTitle("What Freddy knows")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .primaryAction) {
@@ -74,7 +74,7 @@ struct MemoryView: View {
             Button("Add") { facts.add(addText, category: .other, pinned: true) }
             Button("Cancel", role: .cancel) {}
         }
-        .confirmationDialog("Erase everything BOT knows about you?", isPresented: $confirmClear, titleVisibility: .visible) {
+        .confirmationDialog("Erase everything Freddy knows about you?", isPresented: $confirmClear, titleVisibility: .visible) {
             Button("Forget everything", role: .destructive) { facts.clear() }
         }
     }

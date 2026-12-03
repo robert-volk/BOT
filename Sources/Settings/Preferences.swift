@@ -169,7 +169,7 @@ struct Preferences: Codable, Equatable {
     var pitch: Double = 1.05
 
     // Conversation
-    var botName: String = "BOT"
+    var botName: String = "Freddy"
     var handsFree: Bool = true
     var listenOnOpen: Bool = true
     var silenceDelay: Double = 1.0
@@ -223,6 +223,7 @@ final class AppSettings: ObservableObject {
             return Preferences()
         }
         for (k, v) in storedObject { merged[k] = v }
+        if merged["botName"] as? String == "BOT" { merged["botName"] = "Freddy" }   // renamed from BOT
         guard let data = try? JSONSerialization.data(withJSONObject: merged),
               let decoded = try? JSONDecoder().decode(Preferences.self, from: data) else {
             return Preferences()

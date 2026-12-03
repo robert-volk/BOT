@@ -46,7 +46,7 @@ struct DocumentsView: View {
                     }
                 }
             } header: { Text("Synced sources") } footer: {
-                Text("BOT remembers these folders and albums and checks them for new or changed files each time you open it, so you never re-add anything. For Google Drive, install the Google Drive app and pick a Drive folder here (Files app, Browse, Drive). Google Docs and Sheets are skipped because iOS gives apps only a shortcut to them: upload or export PDFs, Word or Excel files instead. iCloud files that aren't on the phone yet are downloaded as needed.")
+                Text("Freddy remembers these folders and albums and checks them for new or changed files each time you open it, so you never re-add anything. For Google Drive, install the Google Drive app and pick a Drive folder here (Files app, Browse, Drive). Google Docs and Sheets are skipped because iOS gives apps only a shortcut to them: upload or export PDFs, Word or Excel files instead. iCloud files that aren't on the phone yet are downloaded as needed.")
             }
 
             Section {
@@ -107,7 +107,7 @@ struct DocumentsView: View {
                         }
                     }
                 } header: { Text("Test a search") } footer: {
-                    Text("Shows the passages BOT would use for a question, with a match score. Scores above about 0.3 count as a real match.")
+                    Text("Shows the passages Freddy would use for a question, with a match score. Scores above about 0.3 count as a real match.")
                 }
             }
         }

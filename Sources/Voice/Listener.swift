@@ -1,7 +1,7 @@
 import AVFoundation
 import Speech
 
-/// BOT's ears: on-device speech recognition (Speech framework, no network when the device supports it).
+/// Freddy's ears: on-device speech recognition (Speech framework, no network when the device supports it).
 /// Ends an utterance automatically after a short silence, or immediately via `finishNow()`.
 @MainActor
 final class Listener: ObservableObject {

@@ -21,7 +21,7 @@ struct RawMessage {
 }
 
 /// A small read-only IMAP client over TLS (port 993) built on URLSessionStreamTask. Uses EXAMINE and BODY.PEEK,
-/// so reading mail through BOT never marks anything as read.
+/// so reading mail through Freddy never marks anything as read.
 final class IMAPClient {
     private let session: URLSession
     private let task: URLSessionStreamTask

@@ -1,10 +1,10 @@
 import SwiftUI
 import UserNotifications
 
-/// Tracks what BOT spends on the Claude API and warns when the estimated balance runs low.
-/// Anthropic doesn't let an app read the real balance, so BOT starts from the balance you enter, subtracts the cost
+/// Tracks what Freddy spends on the Claude API and warns when the estimated balance runs low.
+/// Anthropic doesn't let an app read the real balance, so Freddy starts from the balance you enter, subtracts the cost
 /// of each request (from the token counts Claude reports, at Haiku 4.5 prices) and warns below your limit.
-/// If Claude ever reports that the credit is gone, BOT warns right away whatever the estimate says.
+/// If Claude ever reports that the credit is gone, Freddy warns right away whatever the estimate says.
 @MainActor
 final class ClaudeUsage: ObservableObject {
     static let shared = ClaudeUsage()
@@ -26,7 +26,7 @@ final class ClaudeUsage: ObservableObject {
 
     /// Estimated dollars left, or nil until you enter your balance.
     @Published private(set) var balance: Double?
-    /// Estimated dollars spent through BOT since you last entered the balance.
+    /// Estimated dollars spent through Freddy since you last entered the balance.
     @Published private(set) var spentSince: Double
     @Published var warnEnabled: Bool { didSet { defaults.set(warnEnabled, forKey: Key.warn); if warnEnabled { checkLow() } } }
     @Published var threshold: Double { didSet { defaults.set(threshold, forKey: Key.threshold); alerted = false; checkLow() } }
@@ -80,7 +80,7 @@ final class ClaudeUsage: ObservableObject {
         guard warnEnabled, let b = balance, b < threshold, !alerted else { return }
         alerted = true
         notify(title: "Claude balance is low",
-               body: String(format: "BOT estimates about $%.2f is left. Add credit at console.anthropic.com to keep BOT answering.", max(0, b)))
+               body: String(format: "Freddy estimates about $%.2f is left. Add credit at console.anthropic.com to keep Freddy answering.", max(0, b)))
     }
 
     private func outOfCredit() {
@@ -90,7 +90,7 @@ final class ClaudeUsage: ObservableObject {
         if balance != nil { balance = 0; defaults.set(0.0, forKey: Key.balance) }
         alerted = true
         notify(title: "Claude credit has run out",
-               body: "BOT can't answer until you add credit at console.anthropic.com.")
+               body: "Freddy can't answer until you add credit at console.anthropic.com.")
     }
 
     private func notify(title: String, body: String) {
@@ -131,10 +131,10 @@ struct ClaudeBalanceSection: View {
             }
             if let b = usage.balance {
                 LabeledContent("Estimated left", value: String(format: "$%.2f", max(0, b)))
-                LabeledContent("Spent through BOT since", value: String(format: "$%.2f", usage.spentSince))
+                LabeledContent("Spent through Freddy since", value: String(format: "$%.2f", usage.spentSince))
             }
         } header: { Text("Claude balance") } footer: {
-            Text("Anthropic doesn't let apps read your real balance, so BOT estimates it: type your balance from console.anthropic.com (Billing), and BOT subtracts what each question costs and warns you below your limit. Re-enter it now and then, and after you add credit, to keep the estimate close. If Claude says your credit is gone, BOT always warns you at once.")
+            Text("Anthropic doesn't let apps read your real balance, so Freddy estimates it: type your balance from console.anthropic.com (Billing), and Freddy subtracts what each question costs and warns you below your limit. Re-enter it now and then, and after you add credit, to keep the estimate close. If Claude says your credit is gone, Freddy always warns you at once.")
         }
     }
 }

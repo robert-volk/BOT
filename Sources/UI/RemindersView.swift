@@ -42,7 +42,7 @@ struct RemindersView: View {
     }
 }
 
-/// A form for adding your own announcement: what BOT should say, when, and how often.
+/// A form for adding your own announcement: what Freddy should say, when, and how often.
 struct AddAnnouncementView: View {
     @EnvironmentObject var reminders: ReminderCenter
     @EnvironmentObject var settings: AppSettings
@@ -67,10 +67,10 @@ struct AddAnnouncementView: View {
         NavigationStack {
             Form {
                 Section {
-                    TextField("What should BOT say?", text: $message, axis: .vertical)
+                    TextField("What should Freddy say?", text: $message, axis: .vertical)
                         .lineLimit(1...3)
                 } footer: {
-                    Text("For example: \"take your vitamins\", \"time to leave for school pickup\", \"stand up and stretch\". BOT shows a banner and says it out loud.")
+                    Text("For example: \"take your vitamins\", \"time to leave for school pickup\", \"stand up and stretch\". Freddy shows a banner and says it out loud.")
                 }
 
                 Section("When") {
@@ -136,7 +136,7 @@ struct AddAnnouncementView: View {
             switch outcome {
             case .scheduled: dismiss()
             case .needsPermission:
-                error = "Turn on notifications for BOT in the iPhone Settings app, then try again."
+                error = "Turn on notifications for Freddy in the iPhone Settings app, then try again."
             }
         }
     }

@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Choose which photo albums BOT should read.
+/// Choose which photo albums Freddy should read.
 struct PhotoAlbumsView: View {
     @EnvironmentObject var documents: DocumentStore
     @Environment(\.dismiss) private var dismiss
@@ -14,7 +14,7 @@ struct PhotoAlbumsView: View {
         NavigationStack {
             List {
                 if denied {
-                    Text("Photos access is off. Turn it on for BOT in iPhone Settings, Privacy and Security, Photos.")
+                    Text("Photos access is off. Turn it on for Freddy in iPhone Settings, Privacy and Security, Photos.")
                         .foregroundStyle(.red)
                 } else if loading {
                     ProgressView()
@@ -30,7 +30,7 @@ struct PhotoAlbumsView: View {
                             }
                         }
                     } footer: {
-                        Text("BOT reads the newest 300 photos per check, then more each time you check again. It looks for visible text (receipts, signs, screenshots) and what the picture shows, all on your phone. Photos in iCloud are downloaded as needed, which uses data and battery. Photo text is never sent to Claude.")
+                        Text("Freddy reads the newest 300 photos per check, then more each time you check again. It looks for visible text (receipts, signs, screenshots) and what the picture shows, all on your phone. Photos in iCloud are downloaded as needed, which uses data and battery. Photo text is never sent to Claude.")
                     }
                 }
             }
@@ -60,7 +60,7 @@ struct PhotoAlbumsView: View {
     }
 }
 
-/// The photos BOT found for a question.
+/// The photos Freddy found for a question.
 struct PhotoPreviewView: View {
     let assetIDs: [String]
     @Environment(\.dismiss) private var dismiss

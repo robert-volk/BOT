@@ -1,7 +1,7 @@
 import AVFoundation
 
-/// Plays a looping track of pure silence so iOS keeps BOT running in the background (the "audio" background mode).
-/// That lets BOT speak a reminder itself at the right moment. Audio played by an app ignores the silent switch,
+/// Plays a looping track of pure silence so iOS keeps Freddy running in the background (the "audio" background mode).
+/// That lets Freddy speak a reminder itself at the right moment. Audio played by an app ignores the silent switch,
 /// unlike notification sounds. Only runs while an alert is pending, and only if you enable it in Settings.
 @MainActor
 final class SilentKeepAlive {

@@ -14,11 +14,12 @@ final class CalendarCenter: ObservableObject {
     @Published private(set) var authorized = false
     /// One line for Settings: when the next automatic meeting notes will start (or why nothing is scheduled).
     @Published private(set) var autoNotesStatus = ""
-    /// Set by the engine: facts BOT remembers that mention a person's first name.
+    /// Set by the engine: facts Freddy remembers that mention a person's first name.
     var factsProvider: ((String) -> [String])?
-    /// Set by the engine: receives the next week's schedule (JSON) after every sync, so the home dashboard can answer
-    /// "what's on my calendar" for Alexa from every calendar on this phone, work calendars included.
-    var scheduleSink: (@MainActor (Data) async -> Void)?
+    /// How often the schedule is re-sent while Freddy stays alive.
+    private static let resendEvery: TimeInterval = 5 * 60
+    private var lastSent: (body: Data, at: Date)?
+    private var heartbeat: Task<Void, Never>?
 
     private let store = EKEventStore()
     private let reminders: ReminderCenter
@@ -30,6 +31,47 @@ final class CalendarCenter: ObservableObject {
     init(reminders: ReminderCenter) {
         self.reminders = reminders
         refreshAuthorization()
+        // While Freddy is open (or kept alive for spoken alerts) keep the dashboard current. Suspended apps don't tick.
+        heartbeat = Task { [weak self] in
+            while !Task.isCancelled {
+                try? await Task.sleep(nanoseconds: UInt64(Self.resendEvery * 1_000_000_000))
+                guard let self else { return }
+                self.askForCalendarUpdates()
+                await self.pushSchedule()
+            }
+        }
+    }
+
+    /// Asks iOS to check the calendar accounts (Exchange, iCloud...) for changes; any arrive as EKEventStoreChanged.
+    private func askForCalendarUpdates() {
+        if authorized { store.refreshSourcesIfNecessary() }
+    }
+
+    // MARK: Home dashboard
+
+    /// Sends the schedule to the home dashboard so Alexa can answer "what's on my calendar" from every calendar on
+    /// this phone, work calendars included. Done here (not by the conversation screen) so it also works when iOS
+    /// starts Freddy in the background. An unchanged schedule is re-sent after a few minutes so it never looks stale.
+    @discardableResult
+    func pushSchedule() async -> Bool {
+        refreshAuthorization()
+        let home = HomeSecurity()
+        guard authorized, home.isConfigured, !store.calendars(for: .event).isEmpty,
+              let body = schedulePayload() else { return false }
+        if let last = lastSent, last.body == body, Date().timeIntervalSince(last.at) < Self.resendEvery - 5 { return true }
+        guard await home.pushSchedule(body) else { return false }
+        lastSent = (body, Date())
+        UserDefaults.standard.set(Date().timeIntervalSince1970, forKey: HomeSecurity.calendarSentKey)
+        return true
+    }
+
+    /// For a background wake-up or a Shortcuts automation: give iOS a moment to fetch changes, then send.
+    @discardableResult
+    func fetchAndPush() async -> Bool {
+        refreshAuthorization()
+        askForCalendarUpdates()
+        try? await Task.sleep(nanoseconds: 4_000_000_000)
+        return await pushSchedule()
     }
 
     // MARK: Access
@@ -79,6 +121,9 @@ final class CalendarCenter: ObservableObject {
 
     /// (Re)schedules alerts for the next three days. Safe to call often; it replaces earlier calendar alerts.
     func sync(with prefs: Preferences) async {
+        // The dashboard goes first: alert scheduling below can take long enough for iOS to cut a background run off.
+        askForCalendarUpdates()
+        await pushSchedule()
         if syncing { queuedPrefs = prefs; return }
         syncing = true
         var current: Preferences? = prefs
@@ -88,7 +133,6 @@ final class CalendarCenter: ObservableObject {
             queuedPrefs = nil
         }
         syncing = false
-        if authorized, let data = schedulePayload() { await scheduleSink?(data) }
     }
 
     /// The next 60 days as JSON for the home dashboard: title, start/end, all-day flag, place and calendar name.
@@ -203,7 +247,7 @@ final class CalendarCenter: ObservableObject {
         return e.hasAttendees || !(e.location ?? "").trimmingCharacters(in: .whitespaces).isEmpty
     }
 
-    /// At the start time: start notes (automatically if BOT is running, otherwise via a tap on the banner).
+    /// At the start time: start notes (automatically if Freddy is running, otherwise via a tap on the banner).
     /// At the end time: stop them.
     private func scheduleMeetingNotes(for e: EKEvent, now: Date, silent: Bool) async -> (title: String, start: Date)? {
         var result: (title: String, start: Date)?
@@ -321,7 +365,7 @@ final class CalendarCenter: ObservableObject {
 
     func spokenAgenda(for text: String) -> String {
         guard authorized else {
-            return "I can't see your calendar yet. Turn on Calendars for BOT in iPhone Settings, Privacy and Security."
+            return "I can't see your calendar yet. Turn on Calendars for Freddy in iPhone Settings, Privacy and Security."
         }
         let now = Date()
         let cal = Calendar.current
@@ -412,7 +456,7 @@ final class CalendarCenter: ObservableObject {
                    options: [.regularExpression, .caseInsensitive]) != nil
     }
 
-    /// Who's attending, where it is, your own notes on the event, and anything BOT remembers about the people.
+    /// Who's attending, where it is, your own notes on the event, and anything Freddy remembers about the people.
     func prepDetails(_ e: EKEvent) -> String {
         var parts: [String] = []
         let people = (e.attendees ?? [])
@@ -440,7 +484,7 @@ final class CalendarCenter: ObservableObject {
     }
 
     func spokenPrep() -> String {
-        guard authorized else { return "I can't see your calendar yet. Turn on Calendars for BOT in iPhone Settings, Privacy and Security." }
+        guard authorized else { return "I can't see your calendar yet. Turn on Calendars for Freddy in iPhone Settings, Privacy and Security." }
         let now = Date()
         guard let e = events(from: now, to: now.addingTimeInterval(24 * 3600)).first(where: { $0.startDate > now }) else {
             return "You don't have any more meetings in the next day."

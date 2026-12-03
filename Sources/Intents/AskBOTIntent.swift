@@ -1,15 +1,15 @@
 import AppIntents
 import Foundation
 
-/// "Hey Siri, ask BOT": a quick question that works with the phone locked. Siri speaks the answer in its own voice.
-/// Only safe topics are answered here. BOT's memory, calendar, email, notes and documents are never read.
+/// "Hey Siri, ask Freddy": a quick question that works with the phone locked. Siri speaks the answer in its own voice.
+/// Only safe topics are answered here. Freddy's memory, calendar, email, notes and documents are never read.
 struct AskBOTIntent: AppIntent {
-    static let title: LocalizedStringResource = "Ask BOT"
-    static let description = IntentDescription("Ask BOT a quick question without unlocking your iPhone. Private things (email, calendar, notes, documents) need you to unlock and open BOT.")
+    static let title: LocalizedStringResource = "Ask Freddy"
+    static let description = IntentDescription("Ask Freddy a quick question without unlocking your iPhone. Private things (email, calendar, notes, documents) need you to unlock and open Freddy.")
     static let openAppWhenRun: Bool = false
     static let authenticationPolicy: IntentAuthenticationPolicy = .alwaysAllowed
 
-    @Parameter(title: "Question", requestValueDialog: "What would you like to ask BOT?")
+    @Parameter(title: "Question", requestValueDialog: "What would you like to ask Freddy?")
     var question: String
 
     @MainActor
@@ -22,7 +22,7 @@ struct AskBOTIntent: AppIntent {
 /// The locked-phone answer path: reminders, and general questions to the brain with no personal data attached.
 @MainActor
 enum QuickAsk {
-    static let privateReply = "That one is private, so unlock your phone and open BOT."
+    static let privateReply = "That one is private, so unlock your phone and open Freddy."
 
     private static let privateTopics = #"\b(e-?mails?|inbox|messages?|texts?|calendar|schedule|meetings?|appointments?|agenda|documents?|files?|notes?|journal|lists?|photos?|pictures?|contacts?|passwords?|parked|parking|call|dial|what do you know about me|remember)\b"#
 
@@ -50,7 +50,7 @@ enum QuickAsk {
                                             rate: Float(prefs.rate), pitch: Float(prefs.pitch), repeatRule: resolved.rule)
         switch outcome {
         case .needsPermission:
-            return "I need notification permission first. Open BOT and allow notifications."
+            return "I need notification permission first. Open Freddy and allow notifications."
         case .scheduled:
             let whenText = resolved.rule.map { ReminderParser.repeatPhrase($0, at: resolved.date) } ?? ReminderParser.whenPhrase(resolved.date)
             return task == ReminderParser.timerTask
@@ -62,11 +62,11 @@ enum QuickAsk {
     private static func ask(_ q: String, _ prefs: Preferences) async -> String {
         let brain = BrainFactory.make(choice: prefs.brain, claudeKey: Keychain.get(ConversationEngine.claudeKeyAccount),
                                       webSearch: prefs.webSearch)
-        if brain is BasicBrain { return "I need my Claude key to answer that. Open BOT and add it in Customize." }
+        if brain is BasicBrain { return "I need my Claude key to answer that. Open Freddy and add it in Customize." }
 
         let system = PromptBuilder.system(prefs: prefs, facts: "", userName: nil)
             + " This is a quick answer given through Siri on a locked phone: reply in one or two short sentences, never use [[ ]] tags, and don't ask a follow-up question."
-            + " If answering would need their private information (email, calendar, notes, documents, photos), tell them to unlock the phone and open BOT."
+            + " If answering would need their private information (email, calendar, notes, documents, photos), tell them to unlock the phone and open Freddy."
         var filter = VisualTagFilter()
         var out = ""
         do {

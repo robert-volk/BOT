@@ -89,7 +89,7 @@ enum StockService {
 }
 
 /// Watches the stocks you pick and announces when one moves past your trigger (percent from the previous close).
-/// Checks every couple of minutes while BOT is running; with "Speak alerts even in silent mode" on, BOT stays
+/// Checks every couple of minutes while Freddy is running; with "Speak alerts even in silent mode" on, Freddy stays
 /// running in the background so the check continues.
 @MainActor
 final class StockWatcher: ObservableObject {

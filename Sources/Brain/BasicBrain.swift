@@ -51,7 +51,7 @@ struct BasicBrain: Brain {
             let f = DateFormatter(); f.dateFormat = "EEEE, MMMM d"
             return "Today is \(f.string(from: Date()))."
         }
-        if has("who are you", "your name") { return "I'm BOT, your voice buddy." }
+        if has("who are you", "your name") { return "I'm Freddy, your voice buddy." }
         if has("bye", "goodnight", "good night") { return "Talk to you later!" }
         return "I'm in basic mode right now, so I can't chat about that, but I'm happy to learn about you. Tell me something about yourself."
     }

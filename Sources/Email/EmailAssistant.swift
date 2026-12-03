@@ -40,7 +40,7 @@ final class EmailAssistant {
 
     static let workMessage = "I can't read your work mailbox, but Siri can: try Hey Siri, read my new emails. I can still open the Mail app with a new message for you. Say email, a name, in Mail, and what to say."
 
-    /// "email Sam in Mail ...", "from my work account ..." send a draft to the Mail app instead of BOT's own accounts.
+    /// "email Sam in Mail ...", "from my work account ..." send a draft to the Mail app instead of Freddy's own accounts.
     static func parse(_ raw: String) -> Intent? {
         var t = raw
         var viaMail = false
@@ -268,7 +268,7 @@ final class EmailAssistant {
 
     private var mailURL: URL?
 
-    /// A mailto: link for the engine to open once BOT has finished speaking.
+    /// A mailto: link for the engine to open once Freddy has finished speaking.
     func takeMailURL() -> URL? {
         defer { mailURL = nil }
         return mailURL

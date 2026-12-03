@@ -1,7 +1,7 @@
 import SwiftUI
 import AVFoundation
 
-/// Point the camera at something, tap the shutter, and BOT (with a Claude key) tells you what it sees.
+/// Point the camera at something, tap the shutter, and Freddy (with a Claude key) tells you what it sees.
 struct CameraCaptureView: View {
     let question: String
     let onCapture: (Data) -> Void
@@ -16,7 +16,7 @@ struct CameraCaptureView: View {
                 VStack(spacing: 14) {
                     Image(systemName: "camera.fill").font(.system(size: 40))
                     Text("Camera access is off").font(.headline)
-                    Text("Turn on the camera for BOT in iPhone Settings, then try again.")
+                    Text("Turn on the camera for Freddy in iPhone Settings, then try again.")
                         .font(.subheadline).multilineTextAlignment(.center)
                 }
                 .foregroundStyle(.white).padding()

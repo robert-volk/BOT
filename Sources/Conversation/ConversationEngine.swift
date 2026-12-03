@@ -78,10 +78,6 @@ final class ConversationEngine: ObservableObject {
         calendar.factsProvider = { [weak facts] name in
             facts?.facts.filter { $0.text.localizedCaseInsensitiveContains(name) }.map { $0.text } ?? []
         }
-        calendar.scheduleSink = { [weak self] data in
-            guard let self, self.home.isConfigured else { return }
-            await self.home.pushSchedule(data)
-        }
         refreshBrain()
     }
 
@@ -134,7 +130,7 @@ final class ConversationEngine: ObservableObject {
         }
     }
 
-    /// Stops BOT mid-reply and listens right away.
+    /// Stops Freddy mid-reply and listens right away.
     private func interrupt() {
         cancelReply()
         speaker.stop()
@@ -201,7 +197,7 @@ final class ConversationEngine: ObservableObject {
         }
     }
 
-    /// "Hey Siri, talk to BOT" (or a Shortcut / the Action Button) landed in the app.
+    /// "Hey Siri, talk to Freddy" (or a Shortcut / the Action Button) landed in the app.
     func startFromSiri() {
         guard !active else { return }
         Task { await begin(fromSiri: true) }
@@ -654,7 +650,7 @@ final class ConversationEngine: ObservableObject {
             case .call(let name), .text(let name, _):
                 guard await self.phoneActions.requestAccess() else {
                     self.speakLocal(self.phoneActions.isDenied
-                        ? "I need access to your contacts. Turn on Contacts for BOT in iPhone Settings, under Privacy and Security."
+                        ? "I need access to your contacts. Turn on Contacts for Freddy in iPhone Settings, under Privacy and Security."
                         : "Okay, I won't look at your contacts.")
                     return
                 }
@@ -676,7 +672,7 @@ final class ConversationEngine: ObservableObject {
 
     private func findNearby(_ query: String) async {
         guard let here = await LocationService.shared.current() else {
-            speakLocal("I need location access to find places near you. Turn it on for BOT in iPhone Settings, under Privacy and Security.")
+            speakLocal("I need location access to find places near you. Turn it on for Freddy in iPhone Settings, under Privacy and Security.")
             return
         }
         let places = await LocationService.shared.nearby(query, around: here)
@@ -809,7 +805,7 @@ final class ConversationEngine: ObservableObject {
 
     // MARK: Photos
 
-    /// "Find photos of the receipt from March": matched on-device by the text and contents BOT read from your photos.
+    /// "Find photos of the receipt from March": matched on-device by the text and contents Freddy read from your photos.
     private func handlePhotoSearch(_ topic: String, window: ClosedRange<Date>?, personalOnly: Bool) {
         let braveKey = Keychain.get(Self.braveKeyAccount)
         // Nothing of yours matches: fall back to pictures from the web (unless the question was clearly about your own photos).
@@ -1179,7 +1175,7 @@ final class ConversationEngine: ObservableObject {
         Task { [weak self] in
             guard let self else { return }
             guard let here = await LocationService.shared.current() else {
-                self.speakLocal("I need location access to remember where you parked. Turn it on for BOT in iPhone Settings, under Privacy and Security.")
+                self.speakLocal("I need location access to remember where you parked. Turn it on for Freddy in iPhone Settings, under Privacy and Security.")
                 return
             }
             let place = await LocationService.shared.describe(here)
@@ -1254,7 +1250,7 @@ final class ConversationEngine: ObservableObject {
             guard let self else { return }
             if !self.calendar.authorized {
                 if self.calendar.isDenied {
-                    self.speakLocal("I don't have permission to see your calendar. Turn on Calendars for BOT in iPhone Settings, under Privacy and Security.")
+                    self.speakLocal("I don't have permission to see your calendar. Turn on Calendars for Freddy in iPhone Settings, under Privacy and Security.")
                     return
                 }
                 guard await self.calendar.requestAccess() else {
@@ -1341,7 +1337,7 @@ final class ConversationEngine: ObservableObject {
             let outcome = await self.reminders.schedule(task: what, fire: when, voiceID: voice, rate: rate, pitch: pitch, repeatRule: rule)
             switch outcome {
             case .needsPermission:
-                self.speakLocal("I need notification permission to remind you. Turn on notifications for BOT in the iPhone Settings app, then ask me again.")
+                self.speakLocal("I need notification permission to remind you. Turn on notifications for Freddy in the iPhone Settings app, then ask me again.")
             case .scheduled(let spokenBanner):
                 let whenText = rule.map { ReminderParser.repeatPhrase($0, at: when) } ?? ReminderParser.whenPhrase(when)
                 var reply = announcement ?? (what == ReminderParser.timerTask

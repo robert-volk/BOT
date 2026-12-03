@@ -10,7 +10,7 @@ struct ChatTurn: Identifiable, Equatable, Codable {
     var isPrivate: Bool? = nil
 }
 
-/// A "brain" turns what you said into a reply, streamed as text deltas so BOT can start speaking
+/// A "brain" turns what you said into a reply, streamed as text deltas so Freddy can start speaking
 /// after the first sentence instead of waiting for the whole answer.
 protocol Brain {
     var displayName: String { get }

@@ -3,7 +3,7 @@ import MapKit
 import Charts
 import WebKit
 
-/// Shows whatever BOT was asked to display.
+/// Shows whatever Freddy was asked to display.
 struct VisualSheet: View {
     let visual: Visual
     @Environment(\.dismiss) private var dismiss

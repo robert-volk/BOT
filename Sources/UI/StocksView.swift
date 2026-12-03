@@ -13,7 +13,7 @@ struct StocksView: View {
                     VStack(spacing: 10) {
                         Image(systemName: "chart.line.uptrend.xyaxis").font(.system(size: 40)).foregroundStyle(.secondary)
                         Text("No stocks watched").font(.headline)
-                        Text("Tap + to pick any stock and set its own trigger: how far it has to move from yesterday's close before BOT tells you. Tap a stock later to change its trigger.")
+                        Text("Tap + to pick any stock and set its own trigger: how far it has to move from yesterday's close before Freddy tells you. Tap a stock later to change its trigger.")
                             .font(.subheadline).foregroundStyle(.secondary).multilineTextAlignment(.center)
                     }
                     .frame(maxWidth: .infinity).padding(.vertical, 30)
@@ -22,7 +22,7 @@ struct StocksView: View {
                     Section {
                         ForEach(stocks.watches) { w in row(w) }
                     } footer: {
-                        Text("Tap a stock to change its trigger. BOT checks about every 2 minutes while it is running and tells you once a day per stock. Turn on \"Speak alerts even in silent mode\" in Customize to keep checking with the app in the background (uses more battery). Prices come from Yahoo Finance and can be delayed up to 15 minutes.")
+                        Text("Tap a stock to change its trigger. Freddy checks about every 2 minutes while it is running and tells you once a day per stock. Turn on \"Speak alerts even in silent mode\" in Customize to keep checking with the app in the background (uses more battery). Prices come from Yahoo Finance and can be delayed up to 15 minutes.")
                     }
                 }
             }
@@ -147,7 +147,7 @@ struct AddStockView: View {
                     } header: {
                         Text("\(picked.symbol) trigger")
                     } footer: {
-                        Text("Each stock has its own trigger. With 3%, BOT announces this stock once it is 3% above (or below) yesterday's closing price. Type any number, such as 2.5.")
+                        Text("Each stock has its own trigger. With 3%, Freddy announces this stock once it is 3% above (or below) yesterday's closing price. Type any number, such as 2.5.")
                     }
                 }
             }

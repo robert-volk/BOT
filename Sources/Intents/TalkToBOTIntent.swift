@@ -23,10 +23,10 @@ final class LaunchSignal {
     }
 }
 
-/// "Hey Siri, talk to BOT": opens BOT and starts listening right away.
+/// "Hey Siri, talk to Freddy": opens Freddy and starts listening right away.
 struct TalkToBOTIntent: AppIntent {
-    static let title: LocalizedStringResource = "Talk to BOT"
-    static let description = IntentDescription("Wake BOT and start a voice conversation.")
+    static let title: LocalizedStringResource = "Talk to Freddy"
+    static let description = IntentDescription("Wake Freddy and start a voice conversation.")
     static let openAppWhenRun: Bool = true
 
     @MainActor
@@ -46,7 +46,7 @@ struct BOTShortcuts: AppShortcutsProvider {
                 "Wake up \(.applicationName)",
                 "Open \(.applicationName)",
             ],
-            shortTitle: "Talk to BOT",
+            shortTitle: "Talk to Freddy",
             systemImageName: "mic.fill"
         )
         AppShortcut(
@@ -56,7 +56,7 @@ struct BOTShortcuts: AppShortcutsProvider {
                 "Ask \(.applicationName) a question",
                 "Quick question for \(.applicationName)",
             ],
-            shortTitle: "Ask BOT",
+            shortTitle: "Ask Freddy",
             systemImageName: "questionmark.bubble.fill"
         )
     }

@@ -54,7 +54,7 @@ struct ContactMatch {
     var number: String   // digits and leading +
 }
 
-/// Looks people up in Contacts (read-only, after you allow it). BOT never places a call or sends a text by itself:
+/// Looks people up in Contacts (read-only, after you allow it). Freddy never places a call or sends a text by itself:
 /// iOS asks you to confirm the call, and the text opens pre-filled for you to tap Send.
 @MainActor
 final class PhoneActions {
@@ -123,7 +123,7 @@ final class PhoneActions {
         return (display, chosen.value as String)
     }
 
-    // MARK: Opening other apps (must be done while BOT is on screen)
+    // MARK: Opening other apps (must be done while Freddy is on screen)
 
     func openCall(_ number: String) {
         if let url = URL(string: "tel://\(number)") { UIApplication.shared.open(url) }

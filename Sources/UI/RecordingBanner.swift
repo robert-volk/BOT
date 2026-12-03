@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Shown at the top of the screen while BOT is recording meeting notes or a journal entry.
+/// Shown at the top of the screen while Freddy is recording meeting notes or a journal entry.
 struct RecordingBanner: View {
     @ObservedObject var recorder: MeetingRecorder
     let theme: Theme

@@ -226,7 +226,7 @@ enum ReminderParser {
         return t.trimmingCharacters(in: .whitespaces)
     }
 
-    /// What BOT says out loud when the reminder goes off.
+    /// What Freddy says out loud when the reminder goes off.
     static func spokenLine(for task: String) -> String {
         task == timerTask ? "Your timer is up." : "Reminder: \(secondPerson(task))."
     }

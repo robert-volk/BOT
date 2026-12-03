@@ -1,6 +1,6 @@
 import AVFoundation
 
-/// BOT's voice: Apple's on-device speech synthesizer. Free, offline, no API.
+/// Freddy's voice: Apple's on-device speech synthesizer. Free, offline, no API.
 /// Picks the best installed American-English female voice (Premium > Enhanced > Default) unless you choose one.
 @MainActor
 final class Speaker: NSObject, ObservableObject, AVSpeechSynthesizerDelegate {

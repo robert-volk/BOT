@@ -29,7 +29,7 @@ struct Fact: Identifiable, Codable, Equatable {
     var pinned = false
 }
 
-/// Everything BOT has learned about you. Stored only on this device (Application Support/BOT/facts.json).
+/// Everything Freddy has learned about you. Stored only on this device (Application Support/BOT/facts.json).
 @MainActor
 final class FactStore: ObservableObject {
     @Published private(set) var facts: [Fact] = []

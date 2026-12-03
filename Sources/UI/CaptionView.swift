@@ -1,12 +1,12 @@
 import SwiftUI
 
-/// The text BOT is saying. If it's taller than the box, it scrolls along with the voice, word by word.
+/// The text Freddy is saying. If it's taller than the box, it scrolls along with the voice, word by word.
 /// Outside of speech it's an ordinary scroll view you can drag.
 struct CaptionView: View {
     let text: String
     let font: Font
     let color: Color
-    let following: Bool            // true while BOT is speaking
+    let following: Bool            // true while Freddy is speaking
     @ObservedObject var speaker: Speaker
 
     private let slices = 60        // invisible markers along the text that we scroll to

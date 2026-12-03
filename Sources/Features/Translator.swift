@@ -2,7 +2,7 @@ import Foundation
 import AVFoundation
 
 /// "How do you say where is the bathroom in Spanish?" / "Translate good morning into French."
-/// The AI brain does the translating; BOT then speaks the result with a native-language voice.
+/// The AI brain does the translating; Freddy then speaks the result with a native-language voice.
 enum Translator {
     struct Request {
         var text: String

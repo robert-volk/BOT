@@ -50,6 +50,7 @@ struct BOTApp: App {
         }
         .backgroundTask(.appRefresh(BackgroundRefresh.identifier)) {
             BackgroundRefresh.schedule()
+            await calendar.fetchAndPush()          // first, in case iOS cuts the run short
             let prefs = await settings.prefs
             await calendar.sync(with: prefs)
         }

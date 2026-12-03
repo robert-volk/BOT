@@ -1,10 +1,10 @@
 import Foundation
 
-/// The Home Security dashboard on the mini PC (reached over Tailscale) lets BOT check and control both homes:
+/// The Home Security dashboard on the mini PC (reached over Tailscale) lets Freddy check and control both homes:
 /// alarms, locks, lights, plugs, garage doors, thermostats, Blink cameras, Starlink, Wi-Fi and propane.
-/// The dashboard does the understanding; BOT sends what was said and speaks the answer, so new commands
-/// can be added on the PC without rebuilding BOT. Risky actions (disarm, unlock, open a garage...) come
-/// back as a question, and BOT sends the next thing you say along with the `pending` token.
+/// The dashboard does the understanding; Freddy sends what was said and speaks the answer, so new commands
+/// can be added on the PC without rebuilding Freddy. Risky actions (disarm, unlock, open a garage...) come
+/// back as a question, and Freddy sends the next thing you say along with the `pending` token.
 struct HomeReply: Decodable {
     let handled: Bool
     let say: String
@@ -18,7 +18,7 @@ enum HomeSecurityError: LocalizedError {
     var errorDescription: String? {
         switch self {
         case .notSetUp: return "Home Security isn't set up yet. Add the dashboard address and key in Settings."
-        case .unauthorized: return "The home dashboard didn't accept BOT's key. Copy the key again from the dashboard's Settings."
+        case .unauthorized: return "The home dashboard didn't accept Freddy's key. Copy the key again from the dashboard's Settings."
         case .http(let code): return "The home dashboard had a problem (error \(code))."
         case .unreachable: return "I can't reach the home dashboard. Check that Tailscale is switched on."
         }
@@ -73,7 +73,7 @@ final class HomeSecurity: ObservableObject {
         pattern: #"\b(alarm|arm|armed|disarm|disarmed|security|lock|locks|locked|unlock|unlocked|garage|garages|gate|lights?|lamps?|plugs?|outlets?|thermostat|heat|heating|furnace|propane|tanks?|starlink|dish|wi-?fi|eero|internet|cameras?|blink|arlo|doorbell|leaks?|doors?|windows?|viewmount|view mount|hawkins|lake ?house|cottage|smart life|fireplace|fan|house|home|dashboard|turn (on|off|up|down)|switch (on|off))\b"#,
         options: [.caseInsensitive])
 
-    /// Worth asking the dashboard? It answers "not mine" for anything else, so BOT then replies normally.
+    /// Worth asking the dashboard? It answers "not mine" for anything else, so Freddy then replies normally.
     func mightBeHome(_ text: String) -> Bool {
         guard isConfigured else { return false }
         if pending != nil { return true }
@@ -121,15 +121,21 @@ final class HomeSecurity: ObservableObject {
         return reply
     }
 
-    private var lastSchedule: Data?
+    /// When the dashboard last accepted this phone's calendar (seconds since 1970), shown in Settings.
+    static let calendarSentKey = "homeCalendarSentAt"
 
-    /// Sends the next week's calendar (from every calendar on this phone) to the dashboard so Alexa can read it.
-    /// Quiet on failure (no Tailscale, dashboard off): it is sent again at the next sync.
-    func pushSchedule(_ body: Data) async {
-        guard body != lastSchedule, var req = try? request("api/bot/calendar") else { return }
+    /// Sends the coming calendar (from every calendar on this phone) to the dashboard so Alexa can read it.
+    /// Tries twice (Tailscale may still be waking up) and is quiet on failure: it is sent again at the next sync.
+    func pushSchedule(_ body: Data) async -> Bool {
+        guard var req = try? request("api/bot/calendar") else { return false }
         req.httpMethod = "POST"
         req.httpBody = body
-        if (try? await send(req)) != nil { lastSchedule = body }
+        req.timeoutInterval = 10
+        for attempt in 0..<2 {
+            if attempt > 0 { try? await Task.sleep(nanoseconds: 3_000_000_000) }
+            if (try? await send(req)) != nil { return true }
+        }
+        return false
     }
 
     /// For Settings: checks the address and key, and learns the device names.

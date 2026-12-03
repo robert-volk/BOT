@@ -102,7 +102,7 @@ struct ClaudeBrain: Brain {
         }
     }
 
-    /// Describes a photo you took with BOT's camera. Claude only (Apple's on-device model can't see images).
+    /// Describes a photo you took with Freddy's camera. Claude only (Apple's on-device model can't see images).
     func vision(system: String, jpeg: Data, question: String, maxTokens: Int) async throws -> String {
         var req = URLRequest(url: URL(string: "https://api.anthropic.com/v1/messages")!)
         req.httpMethod = "POST"

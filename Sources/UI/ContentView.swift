@@ -110,7 +110,7 @@ struct ContentView: View {
             }
             Button("Cancel", role: .cancel) {}
         } message: {
-            Text("BOT needs the microphone and speech recognition to hear you. Turn both on in Settings.")
+            Text("Freddy needs the microphone and speech recognition to hear you. Turn both on in Settings.")
         }
         .onChange(of: scenePhase) { _, new in
             if new != .active { engine.end() }
@@ -133,7 +133,7 @@ struct ContentView: View {
         Task { await calendar.sync(with: settings.prefs) }
     }
 
-    /// The screen stays on while BOT is open (if you want that), during a conversation, and while recording notes.
+    /// The screen stays on while Freddy is open (if you want that), during a conversation, and while recording notes.
     private func applyScreenLock() {
         let wantsAwake = prefs.keepAwake || engine.active || engine.recorder.isRecording
         UIApplication.shared.isIdleTimerDisabled = scenePhase == .active && wantsAwake

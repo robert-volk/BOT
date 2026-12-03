@@ -156,7 +156,7 @@ enum Conversions {
 }
 
 
-/// "Switch everything to metric" / "use Fahrenheit again": changes BOT's own units for weather, distances and answers.
+/// "Switch everything to metric" / "use Fahrenheit again": changes Freddy's own units for weather, distances and answers.
 enum UnitPreference {
     /// true = metric, false = US/imperial, nil = not a units request.
     static func parse(_ text: String) -> Bool? {

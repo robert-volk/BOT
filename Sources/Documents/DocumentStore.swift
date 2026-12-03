@@ -30,7 +30,7 @@ struct DocChunk: Codable {
     var date: Date? = nil         // photo passages only
 }
 
-/// A folder (iCloud Drive, Google Drive, any Files location) or a set of photo albums that BOT keeps in sync.
+/// A folder (iCloud Drive, Google Drive, any Files location) or a set of photo albums that Freddy keeps in sync.
 struct SourceRecord: Identifiable, Codable, Equatable {
     var id = UUID()
     var kind: String              // "folder" or "photos"

@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// All the knobs for fine-tuning BOT's look, voice, personality and brain.
+/// All the knobs for fine-tuning Freddy's look, voice, personality and brain.
 struct SettingsView: View {
     @EnvironmentObject var settings: AppSettings
     @EnvironmentObject var engine: ConversationEngine
@@ -167,7 +167,7 @@ struct SettingsView: View {
             sliderRow("Size", value: $settings.prefs.robotScale, range: 0.7...1.2, format: "%.2f×")
             sliderRow("Animation", value: $settings.prefs.animationLevel, range: 0...1, format: "%.0f%%", scale: 100)
             Toggle("Haptics", isOn: $settings.prefs.haptics)
-            Toggle("Keep the screen on while BOT is open", isOn: $settings.prefs.keepAwake)
+            Toggle("Keep the screen on while Freddy is open", isOn: $settings.prefs.keepAwake)
         }
     }
 
@@ -199,7 +199,7 @@ struct SettingsView: View {
                 Label("Preview voice", systemImage: "speaker.wave.2.fill")
             }
         } header: { Text("Voice") } footer: {
-            Text("BOT's voice is Apple's free on-device voice, so it costs nothing and works offline. For a more natural, human sound, download an Enhanced or Premium voice: iOS Settings → Accessibility → Spoken Content → Voices → English (United States) → Ava or Samantha (Premium/Enhanced). It will then show up here and be picked automatically.")
+            Text("Freddy's voice is Apple's free on-device voice, so it costs nothing and works offline. For a more natural, human sound, download an Enhanced or Premium voice: iOS Settings → Accessibility → Spoken Content → Voices → English (United States) → Ava or Samantha (Premium/Enhanced). It will then show up here and be picked automatically.")
         }
     }
 
@@ -207,12 +207,12 @@ struct SettingsView: View {
         Section("Conversation") {
             HStack {
                 Text("Name")
-                TextField("BOT", text: $settings.prefs.botName)
+                TextField("Freddy", text: $settings.prefs.botName)
                     .multilineTextAlignment(.trailing)
                     .textInputAutocapitalization(.words)
             }
             Toggle("Hands-free (keep listening)", isOn: $settings.prefs.handsFree)
-            Toggle("Start listening when BOT opens", isOn: $settings.prefs.listenOnOpen)
+            Toggle("Start listening when Freddy opens", isOn: $settings.prefs.listenOnOpen)
             sliderRow("Pause before reply", value: $settings.prefs.silenceDelay, range: 0.6...2.0, format: "%.1f s")
             Picker("Reply length", selection: $settings.prefs.replyLength) {
                 ForEach(ReplyLength.allCases) { Text($0.title).tag($0) }
@@ -257,7 +257,7 @@ struct SettingsView: View {
                     .disabled(keyField.trimmingCharacters(in: .whitespaces).isEmpty)
             }
         } header: { Text("Brain") } footer: {
-            Text("Automatic uses Apple's on-device model (free, private, very fast; needs an iPhone 15 Pro or newer with Apple Intelligence on). If that's not available it uses Claude Haiku when you've added a key (fast, but billed by Anthropic), otherwise Basic mode. Only the AI's thinking can use a key; BOT's voice never does.")
+            Text("Automatic uses Apple's on-device model (free, private, very fast; needs an iPhone 15 Pro or newer with Apple Intelligence on). If that's not available it uses Claude Haiku when you've added a key (fast, but billed by Anthropic), otherwise Basic mode. Only the AI's thinking can use a key; Freddy's voice never does.")
         }
     }
 
@@ -275,16 +275,16 @@ struct SettingsView: View {
                     .disabled(braveField.trimmingCharacters(in: .whitespaces).isEmpty)
             }
         } header: { Text("Search") } footer: {
-            Text("With a Claude key, Claude searches the live web itself (Anthropic bills a small fee per search). Otherwise BOT searches DuckDuckGo (free) and reads the top pages. A Brave Search key from brave.com/search/api makes that more reliable. Only your search words go to the search provider.")
+            Text("With a Claude key, Claude searches the live web itself (Anthropic bills a small fee per search). Otherwise Freddy searches DuckDuckGo (free) and reads the top pages. A Brave Search key from brave.com/search/api makes that more reliable. Only your search words go to the search provider.")
         }
     }
 
     private var siriSection: some View {
         Section {
-            Label("Say “Hey Siri, talk to BOT”", systemImage: "mic.fill")
-            Label("Say “Hey Siri, ask BOT”", systemImage: "questionmark.bubble.fill")
+            Label("Say “Hey Siri, talk to Freddy”", systemImage: "mic.fill")
+            Label("Say “Hey Siri, ask Freddy”", systemImage: "questionmark.bubble.fill")
         } header: { Text("Wake up") } footer: {
-            Text("Talk to BOT opens the app and starts listening (the phone needs to be unlocked, a Face ID glance is enough). Ask BOT works with the phone locked: Siri asks what you want to know, then answers in Siri’s voice, or sets a reminder (“remind me to call Mom at 5”). It only answers general questions: it never uses your email, calendar, notes, documents, photos or memory, and says to unlock for those. For it to work locked, turn on iPhone Settings > Siri > Allow Siri When Locked. If Siri doesn't recognize it, open BOT once and give Siri a minute to learn it. You can also run it from the Shortcuts app (search “Talk to BOT”) and bind it to the Action Button (iOS Settings, Action Button, Shortcut) or Back Tap (Accessibility, Touch, Back Tap). Say “goodbye” to end a conversation.")
+            Text("Talk to Freddy opens the app and starts listening (the phone needs to be unlocked, a Face ID glance is enough). Ask Freddy works with the phone locked: Siri asks what you want to know, then answers in Siri’s voice, or sets a reminder (“remind me to call Mom at 5”). It only answers general questions: it never uses your email, calendar, notes, documents, photos or memory, and says to unlock for those. For it to work locked, turn on iPhone Settings > Siri > Allow Siri When Locked. If Siri doesn't recognize it, open Freddy once and give Siri a minute to learn it. You can also run it from the Shortcuts app (search “Talk to Freddy”) and bind it to the Action Button (iOS Settings, Action Button, Shortcut) or Back Tap (Accessibility, Touch, Back Tap). Say “goodbye” to end a conversation.")
         }
     }
 
@@ -308,7 +308,7 @@ struct SettingsView: View {
             }
             Toggle("Let Claude see my schedule", isOn: $settings.prefs.calendarToClaude)
         } header: { Text("Calendar") } footer: {
-            Text("BOT reads your calendar but never changes it. Alerts show a banner and speak the meeting aloud, and are scheduled for the next 3 days each time you open BOT, so open it every few days and after your schedule changes. Automatic meeting notes start at the meeting's start time if BOT is open or running in the background (turn on Speak alerts even in silent mode), otherwise you get a banner to tap, and they stop at the scheduled end. They use the microphone, so only use them where recording is allowed and let participants know. You can ask “What’s on my calendar today?” or “When’s my next meeting?”. The on-device AI always sees your next two days; Claude only does if you turn on the last switch, because that sends event titles to Anthropic.")
+            Text("Freddy reads your calendar but never changes it. Alerts show a banner and speak the meeting aloud, and are scheduled for the next 3 days each time you open Freddy, so open it every few days and after your schedule changes. Automatic meeting notes start at the meeting's start time if Freddy is open or running in the background (turn on Speak alerts even in silent mode), otherwise you get a banner to tap, and they stop at the scheduled end. They use the microphone, so only use them where recording is allowed and let participants know. You can ask “What’s on my calendar today?” or “When’s my next meeting?”. The on-device AI always sees your next two days; Claude only does if you turn on the last switch, because that sends event titles to Anthropic.")
         }
     }
 
@@ -332,7 +332,7 @@ struct SettingsView: View {
                     .foregroundStyle(line.hasPrefix("FAIL") || line.hasPrefix("FIX") ? Color.red : Color.secondary)
             }
         } header: { Text("Reminder sound") } footer: {
-            Text("The test checks that BOT can record its voice, plays it, then sends a test alert in 10 seconds. If notification sounds stay silent (silent switch, Focus), turn on the switch above: BOT then stays alive in the background and speaks reminders and meeting alerts itself, which ignores the silent switch. It uses more battery while an alert is pending, and it stops working if you force-quit BOT.")
+            Text("The test checks that Freddy can record its voice, plays it, then sends a test alert in 10 seconds. If notification sounds stay silent (silent switch, Focus), turn on the switch above: Freddy then stays alive in the background and speaks reminders and meeting alerts itself, which ignores the silent switch. It uses more battery while an alert is pending, and it stops working if you force-quit Freddy.")
         }
     }
 
@@ -371,7 +371,7 @@ struct SettingsView: View {
                 Label("Hear it now", systemImage: "sun.max.fill")
             }
         } header: { Text("Daily briefing") } footer: {
-            Text("At your chosen time, BOT shows a banner. Tap it (or say good morning any time) and BOT reads the weather, your meetings, your reminders, and the top headlines from the news sources you pick. Turn on Speak alerts even in silent mode, and BOT starts talking by itself at that time.")
+            Text("At your chosen time, Freddy shows a banner. Tap it (or say good morning any time) and Freddy reads the weather, your meetings, your reminders, and the top headlines from the news sources you pick. Turn on Speak alerts even in silent mode, and Freddy starts talking by itself at that time.")
         }
     }
 
@@ -383,7 +383,7 @@ struct SettingsView: View {
                 LabeledContent("Email accounts", value: emailStore.accounts.isEmpty ? "None" : "\(emailStore.accounts.count)")
             }
         } header: { Text("Email") } footer: {
-            Text("Let BOT read and send email from your iCloud, Yahoo, Gmail or work (IMAP) accounts by voice. Email stays on your phone and never goes to Claude.")
+            Text("Let Freddy read and send email from your iCloud, Yahoo, Gmail or work (IMAP) accounts by voice. Email stays on your phone and never goes to Claude.")
         }
     }
 
@@ -418,7 +418,7 @@ struct SettingsView: View {
             Toggle("Let Claude read matching passages", isOn: $settings.prefs.docsToClaude)
             Toggle("Check my documents for every question", isOn: $settings.prefs.docsAlways)
         } header: { Text("Documents") } footer: {
-            Text("Ask things like \u{201C}search my documents for the hotel limit\u{201D} or \u{201C}what does the travel policy say about meals?\u{201D}. BOT finds the best passages on your phone and, if the first switch is on, sends only those passages (never the whole library) to Claude to write an answer that cites the document. With it off, BOT reads you the best passage word for word. The second switch makes BOT check your library on every question and use it only when something matches strongly.")
+            Text("Ask things like \u{201C}search my documents for the hotel limit\u{201D} or \u{201C}what does the travel policy say about meals?\u{201D}. Freddy finds the best passages on your phone and, if the first switch is on, sends only those passages (never the whole library) to Claude to write an answer that cites the document. With it off, Freddy reads you the best passage word for word. The second switch makes Freddy check your library on every question and use it only when something matches strongly.")
         }
     }
 
@@ -428,7 +428,7 @@ struct SettingsView: View {
             NavigationLink {
                 MemoryView()
             } label: {
-                LabeledContent("What BOT knows", value: "\(facts.facts.count) facts")
+                LabeledContent("What Freddy knows", value: "\(facts.facts.count) facts")
             }
         } header: { Text("Memory") } footer: {
             Text("Facts are saved only on this iPhone. You can also say \"remember that…\", \"forget that…\" or \"forget everything about me\".")

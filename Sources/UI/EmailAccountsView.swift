@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Add, check and remove the mail accounts BOT can read and send from.
+/// Add, check and remove the mail accounts Freddy can read and send from.
 struct EmailAccountsView: View {
     @EnvironmentObject var emailStore: EmailStore
     @State private var adding = false
@@ -22,7 +22,7 @@ struct EmailAccountsView: View {
                     for account in doomed { emailStore.remove(account) }
                 }
             } footer: {
-                Text("Passwords are kept in the iPhone Keychain. Email goes only between this phone and your mail provider. It is never sent to Claude or any search service; summaries use Apple's on-device AI when your iPhone has it, otherwise BOT reads the subject and first line. BOT never marks mail as read, and never sends anything until you say \"send it\".")
+                Text("Passwords are kept in the iPhone Keychain. Email goes only between this phone and your mail provider. It is never sent to Claude or any search service; summaries use Apple's on-device AI when your iPhone has it, otherwise Freddy reads the subject and first line. Freddy never marks mail as read, and never sends anything until you say \"send it\".")
             }
             Section {
                 Button { adding = true } label: { Label("Add an account", systemImage: "plus.circle.fill") }

@@ -4,7 +4,7 @@ import Foundation
 ///  1. Brave Search API, if you added a key in Settings (most reliable, "Google-style" results).
 ///  2. DuckDuckGo's HTML results (free, no key).
 ///  3. Wikipedia (free, no key) as a last resort.
-/// The top pages are then fetched and read so BOT answers from real content, not just snippets.
+/// The top pages are then fetched and read so Freddy answers from real content, not just snippets.
 /// Only your search words go to the search provider; page fetches contact those sites directly.
 struct WebSearchService {
     var braveKey: String?

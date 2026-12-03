@@ -21,13 +21,13 @@ enum ScheduleOutcome {
 }
 
 /// Reminders = a banner notification + a voice announcement.
-///  - App open when it fires: the banner shows and BOT speaks the reminder live.
-///  - App closed: iOS shows the banner and plays a short recording of BOT's own voice saying the reminder,
-///    which BOT synthesizes on-device when the reminder is set (notification sound, so it follows the
+///  - App open when it fires: the banner shows and Freddy speaks the reminder live.
+///  - App closed: iOS shows the banner and plays a short recording of Freddy's own voice saying the reminder,
+///    which Freddy synthesizes on-device when the reminder is set (notification sound, so it follows the
 ///    ringer volume and the silent switch).
 @MainActor
 final class ReminderCenter: NSObject, ObservableObject, UNUserNotificationCenterDelegate {
-    /// One shared instance, so the app and the Siri "Ask BOT" command schedule into the same list.
+    /// One shared instance, so the app and the Siri "Ask Freddy" command schedule into the same list.
     static let shared = ReminderCenter()
 
     @Published private(set) var items: [Reminder] = []
@@ -45,14 +45,14 @@ final class ReminderCenter: NSObject, ObservableObject, UNUserNotificationCenter
     private var writers: [String: SoundWriter] = [:]
     private var testPlayer: AVAudioPlayer?
 
-    // Spoken-in-app alerts (works with the silent switch on): timers + a silent audio loop keep BOT alive.
+    // Spoken-in-app alerts (works with the silent switch on): timers + a silent audio loop keep Freddy alive.
     private struct Alert { var fire: Date; var line: String }
     private var alerts: [String: Alert] = [:]
     private var timers: [String: Timer] = [:]
     private var announced = Set<String>()
     private let keepAlive = SilentKeepAlive()
     var backgroundSpeech = false { didSet { if oldValue != backgroundSpeech { refreshAlerts() } } }
-    /// Keeps BOT running in the background (silent audio) even with no alert due, for things that poll, like stock alerts.
+    /// Keeps Freddy running in the background (silent audio) even with no alert due, for things that poll, like stock alerts.
     var keepAliveWanted = false { didSet { if oldValue != keepAliveWanted { refreshAlerts() } } }
 
     override init() {
@@ -208,7 +208,7 @@ final class ReminderCenter: NSObject, ObservableObject, UNUserNotificationCenter
             : await makeSpeechSound(id: reminder.id, line: String(line.prefix(140)), voiceID: voiceID, rate: rate, pitch: pitch)
 
         let content = UNMutableNotificationContent()
-        content.title = "BOT reminder"
+        content.title = "Freddy reminder"
         content.body = ReminderParser.bannerText(for: task)
         if backgroundSpeech {
             content.sound = nil
@@ -314,7 +314,7 @@ final class ReminderCenter: NSObject, ObservableObject, UNUserNotificationCenter
         try? FileManager.default.removeItem(at: Self.soundsDirectory.appendingPathComponent("bot-\(id.uuidString).caf"))
     }
 
-    /// Renders `line` with BOT's voice into Library/Sounds so a notification can play it with the app closed.
+    /// Renders `line` with Freddy's voice into Library/Sounds so a notification can play it with the app closed.
     private func makeSpeechSound(id: UUID, line: String, voiceID: String?, rate: Float, pitch: Float) async -> String? {
         await speechSound(named: "bot-\(id.uuidString).caf", line: line, voiceID: voiceID, rate: rate, pitch: pitch)
     }
@@ -349,18 +349,18 @@ final class ReminderCenter: NSObject, ObservableObject, UNUserNotificationCenter
 
     // MARK: Diagnostics
 
-    /// Checks notification settings, renders BOT's voice to a file, plays it in-app, and schedules a test alert in 10 s.
+    /// Checks notification settings, renders Freddy's voice to a file, plays it in-app, and schedules a test alert in 10 s.
     func runAlertTest(voiceID: String?, rate: Float, pitch: Float) async -> [String] {
         var out: [String] = []
         guard await ensureAuthorized() else {
-            return ["Notifications are OFF for BOT. Turn them on in iPhone Settings > Notifications > BOT."]
+            return ["Notifications are OFF for Freddy. Turn them on in iPhone Settings > Notifications > Freddy."]
         }
         let center = UNUserNotificationCenter.current()
         let s = await center.notificationSettings()
         func word(_ v: UNNotificationSetting) -> String { v == .enabled ? "on" : (v == .disabled ? "OFF" : "n/a") }
         out.append("Banners: \(word(s.alertSetting)), Sounds: \(word(s.soundSetting)), Lock Screen: \(word(s.lockScreenSetting))")
         if s.soundSetting != .enabled {
-            out.append("FIX: Sounds are off for BOT. Turn on Settings > Notifications > BOT > Sounds.")
+            out.append("FIX: Sounds are off for Freddy. Turn on Settings > Notifications > Freddy > Sounds.")
         }
 
         let name = "bot-test.caf"
@@ -370,7 +370,7 @@ final class ReminderCenter: NSObject, ObservableObject, UNUserNotificationCenter
         let rendered = await speechSound(named: name, line: "This is a test of my spoken alert.",
                                          voiceID: voiceID, rate: rate, pitch: pitch)
         if rendered == nil {
-            out.append("FAIL: could not record BOT's voice to a file with any voice, so alerts use the default chime.")
+            out.append("FAIL: could not record Freddy's voice to a file with any voice, so alerts use the default chime.")
         } else {
             let bytes = ((try? FileManager.default.attributesOfItem(atPath: url.path))?[.size] as? Int) ?? 0
             if let f = try? AVAudioFile(forReading: url) {
@@ -382,18 +382,18 @@ final class ReminderCenter: NSObject, ObservableObject, UNUserNotificationCenter
             if let player = try? AVAudioPlayer(contentsOf: url) {
                 testPlayer = player
                 player.play()
-                out.append("Playing the file now. Did you hear BOT say a test sentence? If yes, the file is fine.")
+                out.append("Playing the file now. Did you hear Freddy say a test sentence? If yes, the file is fine.")
             } else {
                 out.append("FAIL: the file can't be played.")
             }
         }
 
         let content = UNMutableNotificationContent()
-        content.title = "BOT sound test"
-        content.body = rendered == nil ? "You should hear the default chime." : "You should hear BOT's voice."
+        content.title = "Freddy sound test"
+        content.body = rendered == nil ? "You should hear the default chime." : "You should hear Freddy's voice."
         if backgroundSpeech {
             content.sound = nil
-            content.body = "BOT will say the test sentence itself."
+            content.body = "Freddy will say the test sentence itself."
             registerAlert(key: "bot-test", fire: Date().addingTimeInterval(10), line: "This is a test of my spoken alert.")
         } else {
             content.sound = rendered.map { UNNotificationSound(named: UNNotificationSoundName($0)) } ?? .default
@@ -453,7 +453,7 @@ final class ReminderCenter: NSObject, ObservableObject, UNUserNotificationCenter
         let spoken = info["spoken"] as? String
         let key = notification.request.identifier
         Task { @MainActor in self.fired(id: id, spoken: spoken, speak: true, key: key) }
-        completionHandler([.banner, .list])   // BOT speaks it itself, so no notification sound here
+        completionHandler([.banner, .list])   // Freddy speaks it itself, so no notification sound here
     }
 
     nonisolated func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse,

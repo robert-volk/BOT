@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// BOT's face. Drawn entirely in SwiftUI (blue & white), animated by conversation state:
+/// Freddy's face. Drawn entirely in SwiftUI (blue & white), animated by conversation state:
 /// idle = gentle bob + blinking, listening = glowing antenna + pulsing rings reacting to your voice,
 /// thinking = eyes scanning side to side, speaking = mouth moving.
 struct RobotView: View {

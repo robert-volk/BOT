@@ -1,7 +1,7 @@
 import Foundation
 import CoreLocation
 
-/// Something BOT shows on screen: web pictures, a map, a forecast chart, or a drawn diagram.
+/// Something Freddy shows on screen: web pictures, a map, a forecast chart, or a drawn diagram.
 enum Visual: Identifiable {
     case images(query: String, images: [WebImage])
     case map(title: String, coordinate: CLLocationCoordinate2D)
