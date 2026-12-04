@@ -47,6 +47,9 @@ final class ConversationEngine: ObservableObject {
     private var replyTask: Task<Void, Never>?
     private var replyID = UUID()
     private var emptyStreak = 0
+    /// How long Freddy waits for you to say something before it stops listening.
+    private static let patience: TimeInterval = 60
+    private var quietSince = Date()
     private var greeted = false
     private var pendingExtraction: (user: String, assistant: String)?
     private var toastTask: Task<Void, Never>?
@@ -219,6 +222,7 @@ final class ConversationEngine: ObservableObject {
         guard active else { phase = .idle; return }
         speaker.stop()
         phase = .listening
+        if emptyStreak == 0 { quietSince = Date() }
         brain.prewarm(system: currentSystem())
         listener.start(silenceDelay: prefs.silenceDelay) { [weak self] text in
             self?.heard(text)
@@ -229,7 +233,12 @@ final class ConversationEngine: ObservableObject {
         guard active else { phase = .idle; return }
         if text.isEmpty {
             emptyStreak += 1
-            if emptyStreak >= 2 { end() } else { startListening() }
+            if Date().timeIntervalSince(quietSince) >= Self.patience || emptyStreak >= 12 {
+                end()
+                Chime.stoppedListening()   // after the mic is off, so it can't hear itself
+            } else {
+                startListening()
+            }
             return
         }
         emptyStreak = 0
