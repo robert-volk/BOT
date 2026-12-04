@@ -85,7 +85,7 @@ final class Listener: ObservableObject {
         }
 
         // If nothing at all is heard for a while, hand back "" so the conversation can decide what to do.
-        noSpeechTimer = Timer.scheduledTimer(withTimeInterval: 14, repeats: false) { [weak self] _ in
+        noSpeechTimer = Timer.scheduledTimer(withTimeInterval: 15, repeats: false) { [weak self] _ in
             Task { @MainActor in
                 guard let self, self.generation == gen, self.partial.isEmpty else { return }
                 self.finish()

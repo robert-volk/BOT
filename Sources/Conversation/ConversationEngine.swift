@@ -48,7 +48,7 @@ final class ConversationEngine: ObservableObject {
     private var replyID = UUID()
     private var emptyStreak = 0
     /// How long Freddy waits for you to say something before it stops listening.
-    private static let patience: TimeInterval = 60
+    private static let patience: TimeInterval = 30
     private var quietSince = Date()
     private var greeted = false
     private var pendingExtraction: (user: String, assistant: String)?
